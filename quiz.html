@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Quando a escada é o único caminho</title>
+<meta name="claude:search" content="Apresentação interativa em slides sobre discriminação e capacitismo contra pessoas com deficiência no Brasil. Navega com as setas do teclado, com animações de transição em cena (cadeirante subindo escada, portas, estrada). Traz história, dados do IBGE, mercado de trabalho, cultura e ações. Parecida com um trabalho escolar ou acadêmico sobre inclusão.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#14123a;--ink:#f6f2ff;--mut:#b9b4dc;--co:#ff6b57;--te:#2ec4b6;--su:#ffc93c;--li:#b79cff;--cd:rgba(255,255,255,.08);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:400 clamp(.95rem,1.45vw,1.15rem)/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,.big{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif}
+h1{font-size:clamp(2.2rem,6.5vw,5rem);line-height:1;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,4.2vw,3.2rem);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.1rem;line-height:1.2}
+.mut{color:var(--mut)}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:6px;background:rgba(255,255,255,.1);z-index:60}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--te),var(--su),var(--co));transition:width .6s}
+.s{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:1.2rem;padding:clamp(1.4rem,5vw,4rem) clamp(1.2rem,7vw,6rem) 5.5rem;overflow:auto;background:radial-gradient(60vmax 60vmax at 95% 0,color-mix(in srgb,var(--ac) 30%,transparent),transparent 60%),var(--bg)}
+.s.on{display:flex}
+.on .r{animation:up .6s both;animation-delay:calc(var(--i)*.09s)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.g{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.c{background:var(--cd);border-radius:1rem;padding:1rem 1.2rem;border-top:4px solid var(--ac)}
+.c p{color:var(--mut);margin-top:.3rem}
+.big{font-size:clamp(2.2rem,5.5vw,4.2rem);line-height:1;font-weight:800;color:var(--ac);display:block}
+.tag{display:inline-block;background:var(--ac);color:#14123a;font-weight:600;border-radius:99px;padding:.1rem .7rem;font-size:.85rem;margin-bottom:.4rem}
+.bar{margin-top:.5rem}.bar span{display:flex;justify-content:space-between;font-size:.95rem}
+.bar b{display:block;height:14px;border-radius:9px;background:var(--ac);width:0;transition:width 1.2s .5s;margin:.2rem 0 .6rem}
+.bar b.o{background:var(--mut)}
+.on .bar b{width:var(--w)}
+.x{text-decoration:line-through;text-decoration-color:var(--co);color:var(--mut)}
+.ok{color:var(--te);font-weight:600}
+.cv{display:grid;gap:2rem;align-items:center;grid-template-columns:1.1fr .9fr}
+.sc{position:relative;height:min(46vh,380px)}
+.sc svg{position:absolute;inset:0;width:100%;height:100%}
+.who{position:absolute;left:2%;bottom:0;font-size:min(20vw,22vh);line-height:1}
+.q{position:absolute;left:16%;top:6%;font:800 min(10vw,12vh) 'Bricolage Grotesque';color:var(--su);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.two{display:grid;gap:1.2rem;grid-template-columns:1fr 1fr}
+ul{padding-left:1.1rem;display:grid;gap:.5rem}
+.end{font-size:clamp(2rem,5.5vw,4.4rem)}
+small{color:var(--mut);font-size:.8rem}
+#nav{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.2rem;z-index:60;pointer-events:none}
+#nav button{pointer-events:auto;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--cd);color:var(--ink);font-size:1.4rem;cursor:pointer;backdrop-filter:blur(6px)}
+#nav button:hover,#nav button:focus-visible{background:var(--su);color:#14123a;outline:none}
+#ct{font:800 1.1rem 'Bricolage Grotesque',sans-serif;background:var(--cd);padding:.4rem 1rem;border-radius:99px}
+#fx{position:fixed;inset:0;z-index:50;display:none;pointer-events:none;overflow:hidden;background:rgba(20,18,58,.96)}
+#fx.on{display:block}
+#fx svg{position:absolute;inset:0;width:100%;height:100%}
+#fx .gd{position:absolute;left:0;right:0;top:70vh;height:8px;background:var(--su);box-shadow:0 26px 0 -2px var(--li),0 52px 0 -4px var(--te)}
+#fx.door{background:none}
+.pl{position:absolute;top:0;bottom:0;width:50.5vw;background:linear-gradient(var(--co),#8a2fff)}
+.pl.l{left:0}.pl.r{right:0}
+#ac{position:absolute;left:0;top:0;font-size:min(16vw,18vh);line-height:1;z-index:2;will-change:transform}
+@media(max-width:700px){.cv,.two{grid-template-columns:1fr}.s{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.on .r{animation:none}.q{animation:none}}
+</style>
+</head>
+<body>
+<div id="bar"><i></i></div>
+<main id="deck">
+
+<section class="s" style="--ac:#ff6b57"><div class="cv">
+<div><p class="r mut">Trabalho em grupo · Inclusão</p><h1 class="r">Quando a escada é o único caminho</h1><p class="r" style="font-size:1.3em">Discriminação e capacitismo contra pessoas com deficiência no Brasil</p><p class="r mut">Use as setas ← e → para avançar</p></div>
+<div class="r sc"><span class="who">♿</span><span class="q">?</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M42 100V84H54V68H66V52H78V36H90V20H100V100Z" fill="#ff6b57"/></svg></div>
+</div></section>
+
+<section class="s" style="--ac:#2ec4b6"><h2 class="r">Três jeitos de enxergar a deficiência</h2>
+<div class="g">
+<div class="c r"><span class="tag">Antiguidade e Idade Média</span><h3>Castigo e impureza</h3><p>Deficiência ligada a punição divina e falta de utilidade: abandono, marginalização e reclusão em instituições.</p></div>
+<div class="c r"><span class="tag">Século XIX</span><h3>Modelo médico</h3><p>A deficiência vira um problema individual a ser tratado ou curado.</p></div>
+<div class="c r"><span class="tag">Fim do século XX</span><h3>Modelo social</h3><p>O problema está na interação entre o impedimento e as barreiras da sociedade. Base da Convenção da ONU e da Lei Brasileira de Inclusão (Lei 13.146/2015).</p></div>
+</div>
+<p class="r mut">Por que importa: é garantir cidadania, autonomia e dignidade. Ambientes acessíveis também ajudam idosos, gestantes e quem tem mobilidade reduzida temporária.</p></section>
+
+<section class="s" style="--ac:#ffc93c"><h2 class="r">Capacitismo: o preconceito que parece “normal”</h2>
+<p class="r">Partir da ideia de que existe um corpo ou uma mente “normal” e superior. Aparece no olhar, no sistema e na linguagem do dia a dia.</p>
+<div class="two">
+<div class="c r"><h3>Estigmas comuns</h3><ul><li>Incapacidade produtiva</li><li>Infantilização de adultos</li><li>“Coitado” ou “exemplo de superação” por fazer o cotidiano</li></ul></div>
+<div class="c r"><h3>Expressões para trocar</h3><ul><li><span class="x">fingir demência</span> → <span class="ok">fazer-se de desentendido</span></li><li><span class="x">dar uma de João sem braço</span> → <span class="ok">fingir que não sabe</span></li><li><span class="x">cego para o problema</span> → <span class="ok">ignorar o problema</span></li><li><span class="x">surdo para quem não quer ouvir</span> e <span class="x">retardado</span> → <span class="ok">evite</span></li></ul></div>
+</div></section>
+
+<section class="s" style="--ac:#b79cff"><h2 class="r">Por que o preconceito ainda acontece</h2>
+<div class="g">
+<div class="c r"><h3>Herança histórica</h3><p>Séculos de exclusão e de visão da deficiência como “defeito” deixaram marcas na cultura.</p></div>
+<div class="c r"><h3>Pouca convivência</h3><p>Sem escolas, empregos e espaços compartilhados, a pessoa com deficiência vira “o outro” desconhecido.</p></div>
+<div class="c r"><h3>Estereótipos opostos</h3><p>Entre a pena e o herói, falta enxergar a pessoa comum, com projetos e direitos.</p></div>
+<div class="c r"><h3>Barreiras que se repetem</h3><p>Sem acessibilidade, a pessoa fica fora dos lugares, e a ausência reforça a ideia de que ela “não pertence”.</p></div>
+</div></section>
+
+<section class="s" style="--ac:#ff6b57"><h2 class="r">Os desafios no dia a dia</h2>
+<div class="g">
+<div class="c r"><h3>🚏 Cidade e transporte</h3><p>Calçadas, ônibus e prédios sem acesso.</p></div>
+<div class="c r"><h3>🏫 Escola</h3><p>Matrículas crescem, mas só 6,4% dos professores regentes têm formação na área.</p></div>
+<div class="c r"><h3>💼 Trabalho</h3><p>Baixa ocupação, salários menores e teto de carreira.</p></div>
+<div class="c r"><h3>🌐 Mundo digital</h3><p>Sites sem Libras, sem leitor de tela, sem clareza.</p></div>
+<div class="c r"><h3>🧠 Saúde mental</h3><p>77% não se sentem totalmente à vontade para falar do tema com o RH.</p></div>
+<div class="c r"><h3>💬 Atitudes</h3><p>Capacitismo, infantilização e suposições sobre o que a pessoa “não consegue”.</p></div>
+</div></section>
+
+<section class="s" style="--ac:#2ec4b6"><h2 class="r">A realidade em números</h2>
+<div class="g">
+<div class="c r"><b class="big n" data-v="14.4" data-d="1" data-s=" mi">14,4 mi</b><p>de pessoas com deficiência (2 anos ou mais) em 2022: 7,3% da população.</p></div>
+<div class="c r"><b class="big n" data-v="33.2" data-d="1" data-s="%">33,2%</b><p>das pessoas com deficiência estavam abaixo da linha da pobreza.</p></div>
+</div>
+<div class="g">
+<div class="c r"><h3>Nível de ocupação (14 anos ou mais)</h3><div class="bar"><span>Com deficiência <b>29%</b></span><b style="--w:29%"></b><span>Sem deficiência <b>55,8%</b></span><b class="o" style="--w:55.8%"></b></div><p>Diferença de 26,8 pontos percentuais.</p></div>
+<div class="c r"><h3>Rendimento médio do trabalho</h3><div class="bar"><span>Com deficiência <b>R$ 2.053</b></span><b style="--w:71%"></b><span>Sem deficiência <b>R$ 2.890</b></span><b class="o" style="--w:100%"></b></div><p>Cerca de 30% a menos.</p></div>
+</div>
+<small class="r">Fonte: IBGE, Pessoas com Deficiência e as Desigualdades Sociais no Brasil (2026)</small></section>
+
+<section class="s" style="--ac:#ffc93c"><h2 class="r">Educação especial inclusiva</h2>
+<div class="g">
+<div class="c r"><b class="big n" data-v="930" data-s=" mil">930 mil</b><p>matrículas na Educação Especial em 2015…</p></div>
+<div class="c r"><b class="big n" data-v="2.07" data-d="2" data-s=" mi">2,07 mi</b><p>…e em 2024: mais que o dobro.</p></div>
+<div class="c r"><b class="big n" data-v="44.2" data-d="1" data-s="%">44,2%</b><p>das matrículas são de estudantes autistas (eram 5,6% em 2015).</p></div>
+<div class="c r"><b class="big n" data-v="6.4" data-d="1" data-s="%">6,4%</b><p>dos professores regentes tinham formação continuada na área em 2024.</p></div>
+</div>
+<p class="r mut">Mais alunos na escola, mas sem professores preparados a inclusão fica só no papel.</p>
+<small class="r">Fonte: Instituto Rodrigo Mendes, Panorama da Educação Especial 2025</small></section>
+
+<section class="s" style="--ac:#b79cff"><h2 class="r">O que dizem as notícias</h2>
+<div class="g">
+<div class="c r"><span class="tag">Novembro de 2026</span><h3>Enem com apoio emocional</h3><p>Pela primeira vez, acompanhante ou cão de apoio emocional para quem tem crises de ansiedade ou TOC, e mais condições elegíveis, como fibromialgia. Entre os pedidos: déficit de atenção (51.724), autismo (34.723) e deficiência intelectual (8.922). <small>Agência Brasil</small></p></div>
+<div class="c r"><span class="tag">Outubro de 2026</span><h3>Política de inclusão no esporte</h3><p>Comissão aprovou proposta de centros de treinamento adaptados e auditorias bienais de acessibilidade. <small>Agência Câmara</small></p></div>
+<div class="c r"><span class="tag">Novembro de 2026</span><h3>Alerta sobre cortes</h3><p>A ADD alerta que cortes em incentivos podem afetar cerca de R$ 280 milhões em projetos sociais. <small>Diário PcD</small></p></div>
+</div></section>
+
+<section class="s" style="--ac:#ff6b57"><h2 class="r">No mercado de trabalho</h2>
+<div class="g">
+<div class="c r"><b class="big n" data-v="759" data-s=" mil">759 mil</b><p>vínculos formais de pessoas com deficiência: só 1,27% dos empregos formais (RAIS). O gargalo é chegar à liderança.</p></div>
+<div class="c r"><b class="big n" data-v="76" data-s="%">76%</b><p>relataram capacitismo no trabalho: 84% entre PcD LGBTQIAPN+ e 81% entre mulheres cis.</p></div>
+<div class="c r"><b class="big n" data-v="53" data-s="%">53%</b><p>apontam preconceito vindo de gestores.</p></div>
+<div class="c r"><b class="big n" data-v="84" data-s="%">84%</b><p>não ocupavam cargo de liderança; 44% nunca foram promovidos.</p></div>
+</div>
+<small class="r">Fontes: RAIS/MTE e pesquisa Radar da Inclusão 2026 (2.526 respondentes)</small></section>
+
+<section class="s" style="--ac:#2ec4b6"><h2 class="r">Quem já está abrindo portas</h2>
+<div class="g">
+<div class="c r"><h3>Natura</h3><p>Contratação e desenvolvimento de pessoas com deficiência visual, auditiva, múltipla e intelectual, com acessibilidade digital e apoio a pessoas surdas.</p></div>
+<div class="c r"><h3>Drogasil</h3><p>Site com navegação em Libras e recursos assistivos para quem tem dificuldade motora ou de leitura.</p></div>
+<div class="c r"><h3>Citi</h3><p>Incentiva candidaturas de pessoas com deficiência em todas as vagas, não só nas exclusivas.</p></div>
+</div>
+<p class="r mut">A Lei de Cotas (Lei 8.213/1991) exige de 2% a 5% das vagas em empresas com 100 ou mais empregados. Contratar é o começo; permanecer e crescer é o desafio.</p></section>
+
+<section class="s" style="--ac:#ffc93c"><h2 class="r">Cultura que representa a diversidade</h2>
+<div class="g">
+<div class="c r"><h3>🏅 Esporte paralímpico</h3><p>Paris 2024: 89 medalhas (25 de ouro), 5º lugar, melhor campanha da história do Brasil.</p></div>
+<div class="c r"><h3>🎨 Artes visuais</h3><p>Frida Kahlo transformou a dor e as limitações físicas em autorretratos mundialmente famosos.</p></div>
+<div class="c r"><h3>🎵 Música</h3><p>Beethoven compôs com perda auditiva; Stevie Wonder, cego, marcou a música popular.</p></div>
+<div class="c r"><h3>🎬 Cinema</h3><p>“Hoje Eu Quero Voltar Sozinho” (2014) mostra a autonomia de um adolescente cego.</p></div>
+<div class="c r"><h3>🤟 Língua</h3><p>A Libras, reconhecida pela Lei 10.436/2002, é língua e cultura da comunidade surda.</p></div>
+</div></section>
+
+<section class="s" style="--ac:#b79cff"><h2 class="r">O que podemos fazer</h2>
+<div class="two">
+<div class="c r"><h3>Na sociedade e nas empresas</h3><ul><li>Letramento sobre linguagem respeitosa; não supor capacidade a partir de diagnóstico.</li><li>Desenho universal em eventos, sites e seleções.</li><li>Mentoria, metas e critérios claros de promoção contra o teto de vidro.</li><li>Canais de denúncia com consequências reais.</li></ul></div>
+<div class="c r"><h3>No governo</h3><ul><li>Fiscalizar a Lei de Cotas e a LBI, com permanência, salário justo e acessibilidade urbana.</li><li>Formar professores e ampliar o AEE.</li><li>Avaliação biopsicossocial, não só laudo clínico.</li><li>Integrar saúde, assistência e trabalho, apoiando cuidadoras e famílias.</li></ul></div>
+</div></section>
+
+<section class="s" style="--ac:#ff6b57"><h1 class="r end">Acessibilidade não é favor.<br>É direito.</h1>
+<p class="r">A deficiência está nas barreiras que a sociedade constrói, e é ela que pode derrubá-las.</p>
+<small class="r">Fontes: IBGE; Instituto Rodrigo Mendes; RAIS/MTE; Radar da Inclusão 2026; Agência Brasil; Agência Câmara; Diário PcD; Agência Gov e CPB (Paris 2024). Obrigado!</small></section>
+
+</main>
+<div id="fx"></div>
+<nav id="nav"><button id="pv" aria-label="Slide anterior">←</button><span id="ct"></span><button id="nx" aria-label="Próximo slide">→</button></nav>
+<script>
+const S=[...document.querySelectorAll('.s')],fx=document.getElementById('fx'),bar=document.querySelector('#bar i'),ct=document.getElementById('ct');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let i=0,busy=0;
+S.forEach(s=>s.querySelectorAll('.r').forEach((e,k)=>e.style.setProperty('--i',k)));
+const SC=[['♿','stairs'],['🧑‍🦯','road'],['🧑‍🦽','door'],['🐕‍🦺','road'],['🧑‍🦼','stairs'],['🧑‍🦻','door']];
+const DEC={
+stairs:'<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100V88H12V76H24V64H36V52H48V40H60V28H72V16H84V4H100V100Z" fill="#ff6b57"/></svg>',
+road:'<div class="gd"></div>',
+door:'<div class="pl l"></div><div class="pl r"></div>'};
+function cnt(s){s.querySelectorAll('.n').forEach(e=>{const v=+e.dataset.v,d=+e.dataset.d||0,x=e.dataset.s||'',f=u=>u.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+x;if(RM)return;const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1200);e.textContent=f(v*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)})(t0)})}
+function show(){S.forEach((s,k)=>s.classList.toggle('on',k==i));bar.style.width=((i+1)/S.length*100)+'%';ct.textContent=String(i+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0');S[i].scrollTop=0;cnt(S[i])}
+function go(n){
+ if(busy||n<0||n>=S.length||n==i)return;
+ const d=n>i?1:-1,[a,t]=SC[Math.min(i,n)%SC.length];
+ if(RM){i=n;show();return}
+ busy=1;fx.className='on '+t;
+ fx.innerHTML=DEC[t]+'<span id="ac">'+a+'</span>';
+ const T=1700,ac=fx.querySelector('#ac');
+ let kf;
+ if(t=='stairs')kf=[...Array(9)].map((_,k)=>`translate(${12*k+4}vw,calc(${88-12*k}vh - 100%))`);
+ else if(t=='road')kf=['translate(-20vw,calc(70vh - 100%))','translate(110vw,calc(70vh - 100%))'];
+ else kf=['translate(44vw,calc(62vh - 100%)) scale(.4)','translate(44vw,calc(62vh - 100%)) scale(1.5)'];
+ if(d<0)kf.reverse();
+ if(t!='door')kf=kf.map(s=>s+` scaleX(${d})`);
+ ac.animate(kf.map(s=>({transform:s})),{duration:T,easing:'ease-in-out',fill:'both'});
+ if(t=='door'){
+  const o=[{opacity:0},{opacity:1,offset:.3},{opacity:1,offset:.7},{opacity:0}];
+  ac.animate(o,{duration:T});
+  fx.querySelectorAll('.pl').forEach((p,k)=>{const h=k?'100%':'-100%';p.animate([{transform:`translateX(${h})`},{transform:'translateX(0)',offset:.3},{transform:'translateX(0)',offset:.7},{transform:`translateX(${h})`}],{duration:T,easing:'ease-in-out'})});
+ }else fx.animate([{opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.75},{opacity:0}],{duration:T});
+ setTimeout(()=>{i=n;show()},T*.5);
+ setTimeout(()=>{fx.className='';fx.innerHTML='';busy=0},T);
+}
+document.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' '||e.key=='PageDown'){e.preventDefault();go(i+1)}else if(e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();go(i-1)}});
+document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('pv').onclick=()=>go(i-1);
+let sx=0;addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(i+(dx<0?1:-1))},{passive:true});
+show();
+</script>
+</body>
+</html>
